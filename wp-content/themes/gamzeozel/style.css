@@ -1,0 +1,392 @@
+/*
+Theme Name: Gamze Özel
+Theme URI: https://psikologgamzeozel.com
+Author: Orinex Medya
+Author URI: https://www.instagram.com/orinexmedya
+Description: Psikolog Gamze Özel için özel tasarım tema. Koyu, kurumsal görünüm; panelden düzenlenebilir içerik, Medya sayfası ve online randevu alanı.
+Version: 3.1.0
+Requires at least: 6.2
+Requires PHP: 7.4
+Text Domain: gamzeozel
+*/
+
+:root{
+  --bg:#141414; --bg-2:#161616; --bg-3:#111111; --bg-deep:#0B0B0B; --bg-hero:#0E0F11;
+  --card:#1C1C1C; --card-2:#1E1E1E; --header:#1A1A1A;
+  --text:#FFFFFF; --text-2:#E6E6E6; --muted:#A3A3A3; --dim:#8A8A8A;
+  --line:#2E2E2E; --line-2:#3A3A3A;
+  --accent:#4E9F78;
+  --sans:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --script:'Ephesis',cursive;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--text)}a:hover{color:#D6D6D6}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.narrow{max-width:980px;margin:0 auto}
+.screen-reader-text{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(1px,1px,1px,1px)}
+.skip-link:focus{position:fixed;top:8px;left:8px;width:auto;height:auto;clip:auto;background:#fff;color:#141414;padding:10px 16px;z-index:100}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Header */
+.site-header{background:var(--header)}
+.site-header .wrap{padding-top:22px;padding-bottom:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 40px}
+.brand{text-decoration:none;color:var(--text-2);display:flex;flex-direction:column;line-height:1}
+.brand__script{font-family:var(--script);font-size:64px;line-height:.8;margin-left:-4px}
+.brand__name{font-size:26px;font-weight:500;letter-spacing:.04em;padding-left:64px;margin-top:-6px}
+.brand__title{font-size:12px;letter-spacing:.22em;padding-left:66px;padding-top:6px;color:var(--muted)}
+.main-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 32px;font-size:15px;font-weight:500}
+.main-nav a{text-decoration:none;display:block;padding:10px 0}
+.main-nav .current-menu-item>a,.main-nav a[aria-current="page"]{border-bottom:2px solid var(--accent)}
+
+/* Typography helpers */
+.h-xl{margin:0;font-size:clamp(34px,4vw,52px);font-weight:700;line-height:1.1}
+.lead{color:var(--muted);font-size:20px;margin:0}
+.hl{padding:0 8px;background:linear-gradient(transparent 62%,var(--accent) 62%)}
+.outline{color:transparent;-webkit-text-stroke:2px #FFFFFF}
+.section{padding:112px 24px}
+.bg-2{background:var(--bg-2)}.bg-3{background:var(--bg-3)}.bg-deep{background:var(--bg-deep)}
+.stack{display:flex;flex-direction:column}
+
+/* Hero */
+.hero{background:var(--bg-hero);padding:72px 24px 88px}
+.hero__inner{max-width:980px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:48px;text-align:center}
+.hero__photo{width:min(440px,100%);position:relative}
+.hero__photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:#222}
+.hero__photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;border-radius:0 0 16px 16px;background:linear-gradient(to bottom,rgba(14,15,17,0),#0E0F11)}
+.hero__titles{display:flex;flex-direction:column;align-items:center;gap:18px}
+.hero__eyebrow{margin:0;font-size:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hero__title{margin:0;font-weight:400;font-size:clamp(34px,5.4vw,68px);line-height:1.12;letter-spacing:-.01em}
+
+/* Blog */
+.post-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.post-card{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none}
+.post-card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.post-card__body{padding:28px;display:flex;flex-direction:column;gap:10px}
+.post-card h3{margin:0;font-size:21px;font-weight:600;line-height:1.35}
+.post-card p{margin:0;color:var(--muted);font-size:16px}
+.post-card time{color:var(--dim);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.article{max-width:760px;margin:0 auto;padding:88px 24px 140px}
+.article__meta{color:var(--dim);font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 16px}
+.article h1{margin:0 0 32px;font-size:clamp(34px,4.6vw,56px);line-height:1.1}
+.article__cover{margin:0 0 40px}.article__cover img{width:100%;border-radius:16px}
+.article .entry{color:#D0D0D0;font-size:19px;line-height:1.85}
+.article .entry h2{color:#fff;font-size:30px;line-height:1.2;margin:48px 0 16px}
+.article .entry h3{color:#fff;font-size:23px;margin:36px 0 12px}
+.article .entry a{color:#fff;text-decoration-color:var(--accent);text-underline-offset:3px}
+.article .entry blockquote{margin:32px 0;padding:4px 0 4px 24px;border-left:3px solid var(--accent);color:#fff;font-size:22px}
+.article__cta{margin-top:64px;padding:40px;background:var(--card-2);border-radius:20px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.article__cta p{margin:0;color:var(--muted)}
+.pill-cta{display:inline-flex;align-items:center;gap:18px;text-decoration:none;border:2px solid #fff;border-radius:999px;padding:14px 40px 14px 28px;transition:background .2s,color .2s}
+.pill-cta:hover{background:#fff;color:#141414}
+.pill-cta__mono{font-family:var(--script);font-size:48px;line-height:.9}
+.pill-cta__text{font-weight:600;font-size:18px;letter-spacing:.02em}
+
+/* Stats */
+.stats{background:var(--bg-2);padding:96px 24px}
+.stats__grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 24px;text-align:center;align-items:start}
+@media (max-width:1100px){.stats__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 24px}}
+@media (max-width:420px){.stats__grid{gap:48px 12px}.stat__label{font-size:11px}}
+.stat{display:flex;flex-direction:column;align-items:center;gap:18px;text-decoration:none}
+.stat svg{width:56px;height:56px}
+.stat__num{font-size:clamp(56px,6vw,72px);font-weight:700;line-height:1;padding:0 10px;background:linear-gradient(transparent 62%,var(--accent) 62%)}
+.stat__label{font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+
+/* Intro */
+.intro{background:var(--bg-2);padding:24px 24px 112px}
+.intro .narrow{display:flex;flex-direction:column;gap:20px}
+.intro h2{margin:0;font-size:clamp(34px,4.4vw,56px);font-weight:700;line-height:1.12}
+.rich p{margin:0 0 20px}.rich p:last-child{margin-bottom:0}
+.intro .rich{color:var(--muted);font-size:20px}
+
+/* About */
+.about-hero{background:var(--bg-deep)}
+.about-hero .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;gap:40px 64px}
+.about-hero__photo{flex:1 1 360px;min-width:0;max-width:520px;padding-top:72px}
+.about-hero__photo img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.08);border-radius:16px 16px 0 0}
+.about-hero__text{flex:999 1 420px;min-width:0;padding:48px 0 72px}
+.about-hero__name{margin:0;font-size:clamp(56px,8vw,112px);font-weight:700;line-height:.98;letter-spacing:-.02em}
+.about-hero__label{margin:8px 0 0;font-size:clamp(52px,7.2vw,100px);font-weight:700;line-height:1}
+.about-body .narrow{display:flex;flex-direction:column;gap:96px}
+.bio{color:#BDBDBD;font-size:20px;line-height:1.8}
+.bio p{margin:0 0 24px}
+.bio strong{color:#fff;font-weight:600}
+.bio__greet{color:#fff!important;font-size:clamp(28px,3.4vw,40px);font-weight:600;line-height:1.25}
+.bio__quote{margin:32px 0 0;color:#fff;font-size:clamp(36px,5vw,64px);font-weight:700;line-height:1.1}
+.bio__sign{display:block;font-family:var(--script);font-size:52px;line-height:1;color:var(--text-2);padding-top:12px}
+.art-figure{margin:0;display:flex;flex-direction:column;gap:14px}
+.art-figure img{width:100%;max-height:760px;object-fit:cover;object-position:center 30%;border-radius:16px}
+.art-figure figcaption{color:var(--muted);font-size:15px}
+.list-block{display:flex;flex-direction:column;gap:32px}
+.list-block h3{margin:0;font-size:clamp(34px,4vw,52px);font-weight:700;line-height:1.1}
+.list-block ul{margin:0;padding-left:26px;color:var(--muted);font-size:19px;display:flex;flex-direction:column;gap:14px}
+.list-block strong,.list-block b{color:var(--text-2)}
+
+/* Areas */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.card{background:var(--card);border-radius:16px;padding:36px;display:flex;flex-direction:column;gap:12px}
+.card__no{font-size:15px;font-weight:700;color:var(--accent)}
+.card h3{margin:0;font-size:22px;font-weight:600}
+.card p{margin:0;color:var(--muted);font-size:16px}
+
+/* Online therapy */
+.online .wrap{display:flex;flex-wrap:wrap;gap:56px 80px;align-items:flex-start}
+.online__info{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:28px}
+.online__booking{flex:1 1 460px;min-width:0;background:var(--card-2);border-radius:20px;padding:40px}
+.badge{align-self:flex-start;font-size:13px;font-weight:600;letter-spacing:.16em;border:1px solid #4A4A4A;border-radius:999px;padding:6px 16px}
+.online h2{margin:0;font-size:clamp(40px,5vw,68px);font-weight:700;line-height:1.04}
+.steps{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.steps li{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.steps__no{font-weight:700;color:var(--accent);min-width:28px}
+.steps__t{font-weight:600}
+.steps__d{color:var(--muted)}
+.hours{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px;color:var(--muted)}
+.hours strong{color:var(--text-2);font-weight:600}
+.booking-fallback{display:flex;flex-direction:column;gap:16px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;background:#fff;color:#141414;border:0;border-radius:999px;padding:15px 30px;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:#E6E6E6;color:#141414}
+.btn svg{width:22px;height:22px}
+.btn--ghost{background:transparent;color:#fff;border:2px solid #fff;border-radius:0;padding:16px 40px;font-weight:500}
+.btn--ghost:hover{background:#fff;color:#141414}
+.kvkk-note{font-size:14px;color:var(--dim);margin:20px 0 0}
+
+/* Amelia (randevu) uyumu */
+.online__booking #amelia-app-booking0,.online__booking .amelia-v2-booking{--am-c-primary:var(--accent);--am-font-family:var(--sans)}
+.online__booking .am-fs__wrapper,.online__booking .el-form{font-family:var(--sans)!important}
+.online__booking a[href*="wpamelia"]{display:none!important}
+
+/* FAQ */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:26px 0;font-size:19px;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq__plus{font-size:30px;font-weight:300;transition:transform .2s}
+.faq details[open] .faq__plus{transform:rotate(45deg)}
+.faq details p{margin:0 0 26px;color:var(--muted)}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.contact-card{background:var(--card-2);padding:56px;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.contact-card h3{margin:0;font-size:26px;font-weight:700}
+.contact-card p{margin:0;color:var(--muted)}
+.contact-card p a{color:var(--text-2);text-decoration:none}
+.mono{font-family:var(--script);font-size:64px;line-height:.8}
+
+/* Footer */
+.site-footer{background:var(--header);padding:80px 24px 150px}
+.site-footer .wrap{display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center}
+.site-footer p{margin:0;color:var(--dim);font-size:15px}
+.socials{display:flex;gap:40px}
+.socials svg{width:34px;height:34px}
+.credit{color:var(--dim);font-size:13px;letter-spacing:.08em;text-decoration:none}
+.credit span{color:#D6D6D6;font-weight:600}
+.admin-link{color:#5C5C5C;font-size:12px;text-decoration:none}
+.admin-link:hover{color:var(--muted)}
+
+/* Floating pill nav */
+.pill-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:50;max-width:calc(100% - 32px);display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;background:#F2F2F2;border-radius:999px;padding:8px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pill-nav a{color:#141414;text-decoration:none;padding:12px 20px;font-size:16px}
+.pill-nav a:hover{color:#141414;text-decoration:underline}
+.pill-nav{flex-wrap:nowrap;white-space:nowrap}
+@media (max-width:1100px){.pill-nav{display:none}.site-footer{padding-bottom:80px}}
+@media (max-width:600px){.main-nav ul{gap:0 18px;font-size:14px}.site-header .wrap{gap:12px 24px}}
+@media (max-width:520px){.pill-nav a{padding:10px 12px;font-size:14px}.brand__script{font-size:52px}.brand__name{font-size:22px;padding-left:52px}.brand__title{padding-left:54px}.contact-card,.online__booking{padding:32px 24px}.main-nav ul{gap:0 20px}}
+
+/* Medya */
+.profile .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:48px 72px}
+.profile__avatar{flex:0 0 auto;width:220px;height:220px;border-radius:50%;padding:6px;border:2px solid var(--accent)}
+.profile__avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;background:#222}
+.profile__text{flex:999 1 420px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.profile h1{margin:0;font-size:clamp(34px,4.6vw,60px);font-weight:700;line-height:1.08}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{border-radius:999px;padding:10px 18px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;background:transparent;color:#fff;border:1px solid #4A4A4A}
+.filters button[aria-pressed="true"]{background:#fff;color:#141414;border-color:#fff}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;align-items:start}
+.video-item{display:flex;flex-direction:column;gap:12px}
+.video-item[hidden]{display:none}
+.video-item .instagram-media{min-width:0!important;width:100%!important;margin:0!important;border-radius:14px!important}
+.video-item__cat{align-self:flex-start;font-size:12px;font-weight:600;background:#2A2A2A;color:#D6D6D6;padding:4px 10px;border-radius:999px}
+.video-item h3{margin:0;font-size:17px;font-weight:600;line-height:1.4}
+.placeholder{aspect-ratio:9/16;border:2px dashed #3E3E3E;border-radius:14px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--dim);font-size:13px;font-weight:600;letter-spacing:.12em;text-align:center;padding:16px}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.gallery-grid figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.gallery-grid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px}
+.gallery-grid figcaption{color:var(--muted);font-size:15px}
+.empty-note{color:var(--dim);border:1px dashed #3E3E3E;border-radius:14px;padding:32px;text-align:center}
+
+/* Generic page */
+.page-content{max-width:860px;margin:0 auto;padding:96px 24px 140px}
+.page-content h1{font-size:clamp(34px,4vw,52px);line-height:1.1;margin:0 0 32px}
+.page-content .entry{color:#C9C9C9}
+.page-content .entry a{color:#fff}
+
+/* WhatsApp randevu kutusu */
+.wa-card{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.wa-card__icon{width:56px;height:56px;border-radius:50%;background:rgba(78,159,120,.15);color:var(--accent);display:inline-flex;align-items:center;justify-content:center}
+.wa-card__icon svg{width:30px;height:30px}
+.wa-card h3{margin:0;font-size:28px;font-weight:600;line-height:1.2}
+.wa-card p{margin:0;color:var(--muted)}
+.wa-card__actions{display:flex;flex-direction:column;gap:12px;width:100%;padding-top:8px}
+.wa-card__actions .btn{width:100%}
+.wa-card__alt{font-size:15px}.wa-card__alt a{color:#fff}
+.btn--wa{background:var(--accent);color:#fff}
+.btn--wa:hover{background:#43896A;color:#fff}
+.btn--line{background:transparent;color:#fff;border:1px solid #4A4A4A}
+.btn--line:hover{background:#fff;color:#141414}
+
+.path-block{display:flex;flex-direction:column;gap:24px}
+.path-block h3{margin:0;font-size:clamp(34px,4vw,52px);font-weight:700;line-height:1.1}
+
+/* v2 — plan v2 düzeni */
+.hero--split{padding:72px 24px 96px}
+.hero__grid{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:48px 72px}
+.hero--split .hero__photo{flex:1 1 340px;min-width:0;max-width:460px;margin:0 auto;width:auto}
+.hero--split .hero__photo::after{display:none}
+.hero__copy{flex:999 1 460px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.hero__eyebrow{letter-spacing:.18em}
+.hero__services{margin:0;font-size:18px;font-weight:600}
+.hero--split .hero__title{font-size:clamp(32px,4.4vw,54px);line-height:1.14}
+.hero__text{margin:0;color:var(--muted);font-size:18px}
+.hero__loc{margin:0;display:flex;align-items:center;gap:8px;font-size:15px;color:#D6D6D6}
+.btn--lg{padding:16px 30px;font-size:17px;margin-top:6px}
+.def-list{list-style:none;margin:0;padding:0!important;border-bottom:1px solid var(--line);gap:0!important}
+.def-list li{padding:22px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.def-list strong{color:#fff!important;font-weight:600;font-size:19px}
+.def-list span{color:var(--muted);font-size:17px}
+.card--feat{background:#1F2A24}
+.card--feat h3{font-size:26px}
+.card__note{color:#D6D6D6!important;border-top:1px solid #3A3A3A;padding-top:14px}
+.section-note{margin:0;color:var(--dim);font-size:15px}
+.online .rich p{margin:0 0 18px}
+.outside{display:flex;flex-wrap:wrap;gap:48px 72px;align-items:center}
+.outside__photo{flex:1 1 360px;min-width:0;max-width:520px}
+.outside__photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;border-radius:16px}
+.outside__text{flex:999 1 420px;min-width:0;display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+
+/* v2.1 */
+.intro--center .narrow{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;max-width:900px}
+.intro--center h2{font-size:clamp(32px,4.4vw,54px);line-height:1.14}
+.intro__text{margin:0;color:var(--muted);font-size:19px}
+.btn--line svg{width:22px;height:22px}
+.intro__note{margin:0;font-size:17px;color:#D6D6D6}
+.photo-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.photo-pair img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px}
+.photo-pair img:last-child{object-position:center 25%}
+.field-row{display:flex;flex-wrap:wrap;gap:32px 48px;align-items:flex-start}
+.field-row .list-block{flex:999 1 420px;min-width:0}
+.field-row__img{flex:1 1 260px;min-width:0;max-width:380px;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;margin-top:76px}
+.stat__num--long{font-size:clamp(28px,3.2vw,44px);line-height:1.1;min-height:72px;display:inline-flex;align-items:center;white-space:nowrap}
+@media (max-width:420px){.stat__num--long{font-size:24px;min-height:56px}}
+
+/* v2.6 */
+.wa-card .wa-card__session{display:inline-flex;align-items:center;gap:8px;margin:0;padding:8px 18px;border-radius:999px;background:rgba(78,159,120,.15);color:#fff;font-weight:600;font-size:17px;border:1px solid var(--accent)}
+.ig-handle{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.ig-handle:hover{color:var(--accent)}
+
+/* v2.9 hizmet sayfaları */
+.svc-hero{padding:96px 24px 72px;background:var(--bg-hero)}
+.svc-hero .narrow{display:flex;flex-direction:column;gap:22px}
+.svc-hero h1{margin:0;font-size:clamp(40px,6vw,76px);line-height:1.04;font-weight:700}
+.svc-lead{margin:0;font-size:clamp(19px,2vw,23px);color:#C9C9C9;line-height:1.7;max-width:820px}
+.svc-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.svc-badge{display:inline-flex;padding:8px 18px;border-radius:999px;border:1px solid var(--accent);background:rgba(78,159,120,.15);color:#fff;font-weight:600}
+.crumbs{font-size:14px;color:var(--muted)}.crumbs a{color:var(--muted)}
+.svc-body{display:flex;flex-direction:column;gap:22px;font-size:19px;line-height:1.8;color:#C9C9C9}
+.svc-body p{margin:0}
+.svc-body h2{margin:28px 0 0;color:#fff;font-size:clamp(28px,3vw,38px);line-height:1.2}
+.svc-list{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.svc-list li::marker{color:var(--accent)}
+.svc-more{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:40px}
+.svc-more a{color:#fff;text-decoration:none;border:1px solid #3A3A3A;border-radius:999px;padding:10px 18px;font-size:15px}
+.svc-more a:hover{border-color:var(--accent)}
+.card__more{margin-top:auto;color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;font-size:14px}
+.footer-links a{color:#9A9A9A;text-decoration:none}.footer-links a:hover{color:#fff}
+
+/* v3.0 açılır çalışma alanı kartları */
+.cards{align-items:start}
+.card--acc{padding:0;gap:0}
+.card--acc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 16px;padding:28px 30px}
+.card--acc summary::-webkit-details-marker{display:none}
+.card--acc summary .card__no{grid-column:1}
+.card--acc summary h3{grid-column:1;margin:0}
+.card__plus{grid-column:2;grid-row:1 / span 2;width:38px;height:38px;border-radius:50%;border:1px solid #4A4A4A;display:inline-flex;align-items:center;justify-content:center;font-size:22px;line-height:1;color:#fff;transition:transform .2s ease,border-color .2s ease}
+.card--acc[open] .card__plus{transform:rotate(45deg);border-color:var(--accent)}
+.card--acc summary:hover .card__plus{border-color:var(--accent)}
+.card--acc summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:16px}
+.card__body{display:flex;flex-direction:column;gap:12px;padding:0 30px 28px}
+.card--feat summary h3{font-size:24px}
+
+/* v3.0.1 daha küçük kartlar */
+.cards{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card--acc summary{padding:16px 18px;gap:2px 12px}
+.card--acc summary h3,.card--feat.card--acc summary h3{font-size:17px;line-height:1.3}
+.card--acc .card__no{font-size:13px}
+.card__plus{width:30px;height:30px;font-size:18px}
+.card__body{padding:0 18px 18px;gap:10px}
+.card__body p{font-size:15px}
+.pill-nav a{padding:12px 16px}
+@media (max-width:600px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card--acc summary{padding:14px}.card--acc summary h3,.card--feat.card--acc summary h3{font-size:15px}.card__plus{width:26px;height:26px;font-size:16px}.card__body{padding:0 14px 14px}.card--acc[open]{grid-column:1 / -1}}
+
+/* v3.0.2 klinik bilgisi WhatsApp kutusunda */
+.wa-card__place{display:flex;gap:14px;align-items:flex-start;width:100%;margin-top:6px;padding-top:20px;border-top:1px solid #3A3A3A}
+.wa-card__pin{flex:0 0 auto;width:26px;height:26px;color:var(--accent);margin-top:2px}
+.wa-card__place div{display:flex;flex-direction:column;gap:2px;font-size:15px;color:var(--muted)}
+.wa-card__place-label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#9A9A9A}
+.wa-card__place strong{color:#fff;font-size:17px;font-weight:600}
+.wa-card__place a{color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px;margin-top:4px}
+
+/* v3.0.5 telefonda rakamlar üst üste binmesin */
+@media (max-width:600px){.stats{padding:72px 16px}.stats__grid{gap:44px 12px}.stat__num{font-size:44px;padding:0 6px}.stat__num--long{font-size:22px;min-height:48px;white-space:normal;text-align:center}.stat__label{font-size:11px;letter-spacing:.08em}.stat svg{width:42px;height:42px}}
+
+/* v3.0.7 bilgisayarda uzun rakam yazısı taşmasın */
+.stat{min-width:0}
+.stat__num--long{white-space:normal;max-width:100%;text-align:center;font-size:clamp(22px,2.1vw,30px);line-height:1.15;overflow-wrap:anywhere}
+@media (max-width:600px){.stat__num--long{font-size:22px}}
+@media (min-width:1101px){.stat__num--long{white-space:nowrap;font-size:clamp(20px,1.75vw,25px)}}
+
+/* ===== v3.1 masaüstü düzeni ve kişiselleştirme ===== */
+/* Giriş: bilgisayarda fotoğraf solda, başlık sağda */
+.hero__sign{display:none;font-family:var(--script);font-size:64px;line-height:.9;color:#D6D6D6;margin-top:6px}
+@media (min-width:1000px){
+ .hero{padding:72px 32px 96px}
+ .hero__inner{max-width:1240px;display:grid;grid-template-columns:minmax(360px,5fr) 7fr;grid-template-areas:"photo titles" "photo cta";column-gap:80px;row-gap:40px;align-items:center;text-align:left}
+ .hero__photo{grid-area:photo;width:100%;max-width:520px;justify-self:end}
+ .hero__photo::after{display:none}
+ .hero__photo img{border-radius:6px}
+ .hero__titles{grid-area:titles;align-items:flex-start;align-self:end;gap:22px}
+ .hero__title{font-size:clamp(40px,4.2vw,64px)}
+ .hero__sign{display:block}
+ .pill-cta{grid-area:cta;justify-self:start;align-self:start}
+}
+/* Başlıklarda ince vurgu çizgisi, yeşil "fosforlu" vurgu yerine alt çizgi */
+.h-xl::before{content:"";display:block;width:56px;height:2px;background:var(--accent);margin-bottom:22px}
+.hl{padding:0;background:none;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:10px}
+.stat__num{background:linear-gradient(transparent 62%,var(--accent) 62%)}
+/* Kartlar: daha sade, ince çerçeveli */
+.card{border-radius:6px}
+.card--acc:not(.card--feat){background:transparent;border:1px solid #2E2E2E}
+.card--acc:not(.card--feat)[open]{background:#1A1A1A}
+/* İletişim: üç kart, tam genişlik */
+#iletisim .contact-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#iletisim .contact-card{padding:44px 40px;border-radius:6px;min-width:0}
+#iletisim .contact-card>svg{width:34px;height:34px}
+#iletisim .contact-card p a{overflow-wrap:anywhere}
+@media (max-width:1000px){#iletisim .contact-grid{grid-template-columns:1fr}}
+/* Alt bilgi: üç sütun */
+.site-footer{padding:80px 24px 120px}
+.site-footer .footer-grid{display:grid;grid-template-columns:1.1fr 1fr 1.2fr;gap:48px;text-align:left;align-items:start}
+.footer-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.footer-sign{font-family:var(--script);font-size:56px;line-height:.9;color:#E6E6E6}
+.footer-role{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.footer-head{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#D6D6D6;margin-bottom:4px}
+.site-footer .socials{gap:24px;margin-top:10px}
+.site-footer .socials svg{width:26px;height:26px}
+.site-footer .footer-links{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;font-size:15px}
+.footer-col--info p{max-width:420px;font-size:14px;line-height:1.7}
+.site-footer .footer-bottom{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin-top:56px;padding-top:24px;border-top:1px solid #2A2A2A;text-align:left}
+.site-footer .footer-bottom p{font-size:14px}
+@media (max-width:900px){.site-footer .footer-grid{grid-template-columns:1fr;text-align:center;justify-items:center}.footer-col{align-items:center}.site-footer .footer-links{align-items:center}.footer-col--info p{margin:0 auto}.site-footer .footer-bottom{flex-direction:column;justify-content:center;text-align:center}}
+@media (max-width:1100px){.site-footer{padding-bottom:64px}}
