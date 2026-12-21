@@ -68,7 +68,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 							<ul>
 					<li><a href="https://psikologgamzeozel.com/" aria-current="page">Anasayfa</a></li>
 					<li><a href="https://psikologgamzeozel.com/#alanlar">Çalışma Alanları</a></li>
-					<li><a href="https://psikologgamzeozel.com/#online">Online Danışmanlık</a></li>
+					<li><a href="https://psikologgamzeozel.com/#randevu">Online Danışmanlık</a></li>
 					<li><a href="https://psikologgamzeozel.com/#hakkimda">Hakkımda</a></li>
 					<li><a href="https://psikologgamzeozel.com/medya/">Medya</a></li>
 										<li><a href="https://psikologgamzeozel.com/#iletisim">İletişim</a></li>
@@ -436,11 +436,20 @@ Seyhan / Adana</p>
 <nav class="pill-nav" aria-label="Hızlı menü">
 			<a href="#">Anasayfa</a>
 		<a href="#alanlar">Çalışma Alanları</a>
-		<a href="#online">Online Danışmanlık</a>
+		<a href="#randevu">Online Danışmanlık</a>
 		<a href="#hakkimda">Hakkımda</a>
 		<a href="#iletisim">İletişim</a>
 	</nav>
 <script id="gz-site-js" src="https://psikologgamzeozel.com/wp-content/themes/gamzeozel/assets/js/site.js?ver=3.1.0"></script>
+<script>
+/* #randevu gibi bağlantılarda, fontlar ve görseller geç yüklenip sayfa kaysa bile doğru yere in */
+(function(){
+  function go(){var h=location.hash; if(!h||h.length<2) return; var el=document.getElementById(h.slice(1)); if(el) el.scrollIntoView({block:'start'});}
+  window.addEventListener('load',function(){go(); setTimeout(go,400); setTimeout(go,1200);});
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(go);}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$="#randevu"]'); if(!a) return; var el=document.getElementById('randevu'); if(!el||a.pathname!==location.pathname) return; e.preventDefault(); history.replaceState(null,'','#randevu'); el.scrollIntoView({behavior:'smooth',block:'start'}); setTimeout(go,900);});
+})();
+</script>
 </body>
 </html>
 
