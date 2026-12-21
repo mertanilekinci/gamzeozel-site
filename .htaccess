@@ -21,6 +21,9 @@ RewriteRule ^(sitemap_index\.xml|wp-sitemap\.xml)$ /sitemap.xml [L,R=301]
 Header set X-Content-Type-Options "nosniff"
 Header set X-Frame-Options "SAMEORIGIN"
 Header set Referrer-Policy "strict-origin-when-cross-origin"
+<FilesMatch "\.html$">
+  Header set Cache-Control "no-cache, must-revalidate"
+</FilesMatch>
 </IfModule>
 <IfModule mod_expires.c>
 ExpiresActive On
