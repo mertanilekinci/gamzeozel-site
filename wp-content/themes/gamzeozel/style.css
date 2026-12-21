@@ -390,3 +390,6 @@ a{color:var(--text)}a:hover{color:#D6D6D6}
 .site-footer .footer-bottom p{font-size:14px}
 @media (max-width:900px){.site-footer .footer-grid{grid-template-columns:1fr;text-align:center;justify-items:center}.footer-col{align-items:center}.site-footer .footer-links{align-items:center}.footer-col--info p{margin:0 auto}.site-footer .footer-bottom{flex-direction:column;justify-content:center;text-align:center}}
 @media (max-width:1100px){.site-footer{padding-bottom:64px}}
+
+/* Giriş butonu doğrudan WhatsApp randevu kutusuna gider */
+#randevu{scroll-margin-top:24px}
